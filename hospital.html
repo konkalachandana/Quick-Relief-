@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hospitals - Quick Relief+</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
+  <link href="styles.css" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+    }
+    .hospital-card {
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 12px;
+      padding: 1.5rem;
+      text-align: center;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+      transition: 0.3s ease;
+    }
+    .hospital-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+    .hospital-card h5 {
+      color: #0d6efd;
+      margin-bottom: 1rem;
+    }
+    .hospital-card button {
+      margin-top: 1rem;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+  <div class="container">
+    <a class="navbar-brand" href="index.html"></a>
+     <img src="images/images/Logo.jpg" alt="Logo Image 1" height="100" width="150"> </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="register.html">Register</a></li>
+        <li class="nav-item"><a class="nav-link" href="login.html">Login</a></li>
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="products.html">Products</a></li>
+        <li class="nav-item"><a class="nav-link" href="login.html">Order</a></li>
+        <li class="nav-item"><a class="nav-link" href="health.html">Health</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+        <li class="nav-item"><a class="nav-link active" href="hospital.html">Hospitals</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Main Content -->
+<main class="container py-5">
+  <h2 class="text-center mb-5">Nearby Hospitals</h2>
+  <div class="row g-4" id="hospitalList">
+    <!-- Hospital 1 -->
+    <div class="col-md-4">
+      <div class="hospital-card">
+        <h5><i class="fas fa-hospital me-2"></i>Apollo Hospitals</h5>
+        <p>Hyderabad - Jubilee Hills</p>
+        <button class="btn btn-primary w-100" onclick="alert('Redirecting to Apollo Hospitals...')">Visit</button>
+      </div>
+    </div>
+    <!-- Hospital 2 -->
+    <div class="col-md-4">
+      <div class="hospital-card">
+        <h5><i class="fas fa-hospital me-2"></i>Yashoda Hospitals</h5>
+        <p>Hyderabad - Secunderabad</p>
+        <button class="btn btn-primary w-100" onclick="alert('Redirecting to Yashoda Hospitals...')">Visit</button>
+      </div>
+    </div>
+    <!-- Hospital 3 -->
+    <div class="col-md-4">
+      <div class="hospital-card">
+        <h5><i class="fas fa-hospital me-2"></i>Care Hospitals</h5>
+        <p>Hyderabad - Banjara Hills</p>
+        <button class="btn btn-primary w-100" onclick="alert('Redirecting to Care Hospitals...')">Visit</button>
+      </div>
+    </div>
+    <!-- Add more hospitals below -->
+    <div class="col-md-4">
+      <div class="hospital-card">
+        <h5><i class="fas fa-hospital me-2"></i>KIMS Hospital</h5>
+        <p>Hyderabad - Begumpet</p>
+        <button class="btn btn-primary w-100" onclick="alert('Redirecting to KIMS...')">Visit</button>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="hospital-card">
+        <h5><i class="fas fa-hospital me-2"></i>Rainbow Children's Hospital</h5>
+        <p>Hyderabad - Kondapur</p>
+        <button class="btn btn-primary w-100" onclick="alert('Redirecting to Rainbow Hospital...')">Visit</button>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="hospital-card">
+        <h5><i class="fas fa-hospital me-2"></i>Sunshine Hospitals</h5>
+        <p>Hyderabad - Paradise Circle</p>
+        <button class="btn btn-primary w-100" onclick="alert('Redirecting to Sunshine...')">Visit</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- Footer -->
+<footer class="bg-primary text-white py-4 mt-5">
+  <div class="container text-center">
+    <p>© 2025 Quick Relief+ — Your Trusted Healthcare Partner</p>
+    <p>
+      <a href="#" class="text-white me-3"><i class="fab fa-facebook-f"></i></a>
+      <a href="#" class="text-white me-3"><i class="fab fa-twitter"></i></a>
+      <a href="#" class="text-white"><i class="fab fa-linkedin-in"></i></a>
+    </p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin Dashboard - Quick Relief+</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
+  <style>
+    body { font-family: "Poppins", sans-serif; }
+    .stat-card { border:1px solid #eee; border-radius:12px; padding:20px; background:#fff; }
+    .sticky-top-box { position: sticky; top: 0; z-index: 100; background: #f8f9fa; padding: 12px; border-bottom: 1px solid #eee; }
+    table { font-size: 0.95rem; }
+    .key-input { max-width: 360px; }
+  </style>
+</head>
+<body class="bg-light">
+
+  <!-- Lightweight header (no navbar change to your site) -->
+  <div class="sticky-top-box">
+    <div class="container d-flex align-items-center gap-2">
+      <h4 class="m-0"><i class="fa-solid fa-shield-halved me-2"></i>Admin Dashboard</h4>
+      <div class="ms-auto d-flex gap-2 align-items-center">
+        <input id="adminKey" class="form-control form-control-sm key-input" type="password" placeholder="Enter Admin Key" />
+        <button id="saveKeyBtn" class="btn btn-sm btn-primary">Save Key</button>
+        <button id="logoutBtn" class="btn btn-sm btn-outline-secondary">Clear</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="container py-4">
+
+    <!-- Stats row -->
+    <div class="row g-3 mb-4" id="statsRow">
+      <div class="col-md-2 col-6">
+        <div class="stat-card text-center">
+          <div class="fw-semibold">Users</div>
+          <div id="statUsers" class="display-6">0</div>
+        </div>
+      </div>
+      <div class="col-md-2 col-6">
+        <div class="stat-card text-center">
+          <div class="fw-semibold">Products</div>
+          <div id="statProducts" class="display-6">0</div>
+        </div>
+      </div>
+      <div class="col-md-2 col-6">
+        <div class="stat-card text-center">
+          <div class="fw-semibold">Orders</div>
+          <div id="statOrders" class="display-6">0</div>
+        </div>
+      </div>
+      <div class="col-md-2 col-6">
+        <div class="stat-card text-center">
+          <div class="fw-semibold">Hospitals</div>
+          <div id="statHospitals" class="display-6">0</div>
+        </div>
+      </div>
+      <div class="col-md-2 col-6">
+        <div class="stat-card text-center">
+          <div class="fw-semibold">Contacts</div>
+          <div id="statContacts" class="display-6">0</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <ul class="nav nav-tabs" id="adminTabs" role="tablist">
+      <li class="nav-item" role="presentation">
+        <button class="nav-link active" id="users-tab" data-bs-toggle="tab" data-bs-target="#users" type="button" role="tab">Users</button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button class="nav-link" id="products-tab" data-bs-toggle="tab" data-bs-target="#products" type="button" role="tab">Products</button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button class="nav-link" id="orders-tab" data-bs-toggle="tab" data-bs-target="#orders" type="button" role="tab">Orders</button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button class="nav-link" id="hospitals-tab" data-bs-toggle="tab" data-bs-target="#hospitals" type="button" role="tab">Hospitals</button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button class="nav-link" id="contacts-tab" data-bs-toggle="tab" data-bs-target="#contacts" type="button" role="tab">Contacts</button>
+      </li>
+    </ul>
+
+    <div class="tab-content bg-white border border-top-0 p-3 rounded-bottom" id="adminTabsContent">
+      <!-- USERS -->
+      <div class="tab-pane fade show active" id="users" role="tabpanel">
+        <div class="table-responsive">
+          <table class="table table-striped align-middle">
+            <thead><tr><th>#</th><th>Name</th><th>Email</th><th>Created</th></tr></thead>
+            <tbody id="usersTbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- PRODUCTS -->
+      <div class="tab-pane fade" id="products" role="tabpanel">
+        <div class="table-responsive">
+          <table class="table table-striped align-middle">
+            <thead><tr><th>#</th><th>Name</th><th>Price</th><th>Category</th><th>Created</th></tr></thead>
+            <tbody id="productsTbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ORDERS -->
+      <div class="tab-pane fade" id="orders" role="tabpanel">
+        <div class="table-responsive">
+          <table class="table table-striped align-middle">
+            <thead><tr><th>#</th><th>User Email</th><th>Product</th><th>Qty</th><th>Status</th><th>Update</th></tr></thead>
+            <tbody id="ordersTbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- HOSPITALS -->
+      <div class="tab-pane fade" id="hospitals" role="tabpanel">
+        <div class="table-responsive">
+          <table class="table table-striped align-middle">
+            <thead><tr><th>#</th><th>Name</th><th>City</th><th>Phone</th><th>Created</th></tr></thead>
+            <tbody id="hospitalsTbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- CONTACTS -->
+      <div class="tab-pane fade" id="contacts" role="tabpanel">
+        <div class="table-responsive">
+          <table class="table table-striped align-middle">
+            <thead><tr><th>#</th><th>Name</th><th>Email</th><th>Phone</th><th>Message</th><th>Date</th><th>Action</th></tr></thead>
+            <tbody id="contactsTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const API = 'http://localhost:5000/api/admin';
+
+    // Admin key storage
+    const keyInput = document.getElementById('adminKey');
+    const saveKeyBtn = document.getElementById('saveKeyBtn');
+    const logoutBtn = document.getElementById('logoutBtn');
+
+    function getKey() { return localStorage.getItem('ADMIN_KEY') || ''; }
+    function setKey(v) { localStorage.setItem('ADMIN_KEY', v); }
+    function clearKey() { localStorage.removeItem('ADMIN_KEY'); }
+
+    keyInput.value = getKey();
+
+    saveKeyBtn.addEventListener('click', () => {
+      setKey(keyInput.value.trim());
+      alert('Admin key saved');
+      loadAll();
+    });
+
+    logoutBtn.addEventListener('click', () => {
+      clearKey();
+      keyInput.value = '';
+      alert('Admin key cleared');
+    });
+
+    function authHeader() {
+      const k = getKey();
+      return k ? { 'x-admin-key': k } : {};
+    }
+
+    // Load stats
+    async function loadStats() {
+      const res = await fetch(`${API}/stats`, { headers: authHeader() });
+      if (!res.ok) return;
+      const s = await res.json();
+      document.getElementById('statUsers').textContent = s.users;
+      document.getElementById('statProducts').textContent = s.products;
+      document.getElementById('statOrders').textContent = s.orders;
+      document.getElementById('statHospitals').textContent = s.hospitals;
+      document.getElementById('statContacts').textContent = s.contacts;
+    }
+
+    // Helpers
+    const td = (t) => <td>${t ?? ''}</td>;
+    const fmtDate = (d) => d ? new Date(d).toLocaleString() : '';
+
+    async function loadUsers() {
+      const res = await fetch(`${API}/users`, { headers: authHeader() });
+      if (!res.ok) return;
+      const data = await res.json();
+      const tbody = document.getElementById('usersTbody');
+      tbody.innerHTML = data.map((u, i) =>
+        <tr>${td(i+1)}${td(u.name||'-')}${td(u.email)}${td(fmtDate(u.createdAt||u._id?.toString().slice(0,8)))}</tr>
+      ).join('');
+    }
+
+    async function loadProducts() {
+      const res = await fetch(`${API}/products`, { headers: authHeader() });
+      if (!res.ok) return;
+      const data = await res.json();
+      const tbody = document.getElementById('productsTbody');
+      tbody.innerHTML = data.map((p, i) =>
+        <tr>${td(i+1)}${td(p.name)}${td(p.price)}${td(p.category||'-')}${td(fmtDate(p.createdAt))}</tr>
+      ).join('');
+    }
+
+    async function loadOrders() {
+      const res = await fetch(`${API}/orders`, { headers: authHeader() });
+      if (!res.ok) return;
+      const data = await res.json();
+      const tbody = document.getElementById('ordersTbody');
+      tbody.innerHTML = data.map((o, i) => {
+        const select = `
+          <select data-id="${o._id}" class="form-select form-select-sm w-auto d-inline-block update-status">
+            <option ${o.status==='Pending'?'selected':''}>Pending</option>
+            <option ${o.status==='Shipped'?'selected':''}>Shipped</option>
+            <option ${o.status==='Delivered'?'selected':''}>Delivered</option>
+          </select>`;
+        return `<tr>
+          ${td(i+1)}
+          ${td(o.userEmail || o.user?.email || '-')}
+          ${td(o.productName || o.product?.name || '-')}
+          ${td(o.quantity || 1)}
+          ${td(o.status || 'Pending')}
+          <td>${select}</td>
+        </tr>`;
+      }).join('');
+
+      // attach change handler
+      document.querySelectorAll('.update-status').forEach(el => {
+        el.addEventListener('change', async (e) => {
+          const id = e.target.getAttribute('data-id');
+          const status = e.target.value;
+          const res2 = await fetch(`${API}/orders/${id}/status`, {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json', ...authHeader() },
+            body: JSON.stringify({ status })
+          });
+          if (res2.ok) {
+            alert('Order status updated');
+            loadOrders();
+          } else {
+            alert('Failed to update');
+          }
+        });
+      });
+    }
+
+    async function loadHospitals() {
+      const res = await fetch(`${API}/hospitals`, { headers: authHeader() });
+      if (!res.ok) return;
+      const data = await res.json();
+      const tbody = document.getElementById('hospitalsTbody');
+      tbody.innerHTML = data.map((h, i) =>
+        <tr>${td(i+1)}${td(h.name)}${td(h.city||'-')}${td(h.phone||'-')}${td(fmtDate(h.createdAt))}</tr>
+      ).join('');
+    }
+
+    async function loadContacts() {
+      const res = await fetch(`${API}/contacts`, { headers: authHeader() });
+      if (!res.ok) return;
+      const data = await res.json();
+      const tbody = document.getElementById('contactsTbody');
+      tbody.innerHTML = data.map((c, i) =>
+        `<tr>
+          ${td(i+1)}${td(c.name)}${td(c.email)}${td(c.phone)}${td(c.message)}${td(fmtDate(c.date))}
+          <td><button data-id="${c._id}" class="btn btn-sm btn-outline-danger del-contact">Delete</button></td>
+        </tr>`
+      ).join('');
+
+      document.querySelectorAll('.del-contact').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          if (!confirm('Delete this message?')) return;
+          const id = btn.getAttribute('data-id');
+          const res2 = await fetch(`${API}/contacts/${id}`, {
+            method: 'DELETE',
+            headers: authHeader()
+          });
+          if (res2.ok) {
+            loadContacts();
+          } else {
+            alert('Failed to delete');
+          }
+        });
+      });
+    }
+
+    async function loadAll() {
+      await loadStats();
+      await Promise.all([
+        loadUsers(),
+        loadProducts(),
+        loadOrders(),
+        loadHospitals(),
+        loadContacts()
+      ]);
+    }
+
+    // Auto-load on open if key exists
+    if (getKey()) loadAll();
+  </script>
+</body>
+</html>
